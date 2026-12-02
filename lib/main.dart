@@ -35,6 +35,42 @@ class GroceryHome extends StatefulWidget {
 }
 
 class _GroceryHomeState extends State<GroceryHome> {
+  final nameController = TextEditingController();
+  final quantityController = TextEditingController();
+  final priceController = TextEditingController();
+
+  // Input design
+  Widget inputField(
+    String label,
+    TextEditingController controller, {
+    bool isNumber = false,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 15),
+      child: TextField(
+        controller: controller,
+        keyboardType: isNumber
+            ? const TextInputType.numberWithOptions(decimal: true)
+            : TextInputType.text,
+        decoration: InputDecoration(
+          hintText: label,
+          filled: true,
+          fillColor: Colors.white,
+          contentPadding: const EdgeInsets.all(16),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: const BorderSide(
+              color: Color(0xFFD4DDE7),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -79,6 +115,21 @@ class _GroceryHomeState extends State<GroceryHome> {
                   ),
 
                   const SizedBox(height: 25),
+
+                  // Input fields
+                  inputField('Item name', nameController),
+
+                  inputField(
+                    'Quantity',
+                    quantityController,
+                    isNumber: true,
+                  ),
+
+                  inputField(
+                    'Price',
+                    priceController,
+                    isNumber: true,
+                  ),
 
                 ],
               ),
