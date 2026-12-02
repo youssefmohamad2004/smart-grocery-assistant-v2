@@ -201,6 +201,13 @@ void deleteItem(int index) {
   });
 }
 
+// Reset list
+void resetList() {
+  setState(() {
+    items.clear();
+  });
+}
+
 // Calculate total
 double get total {
   double sum = 0;
@@ -288,6 +295,21 @@ Text(
     fontWeight: FontWeight.bold,
   ),
 ),
+
+
+// Reset button
+OutlinedButton(
+  onPressed: resetList,
+  style: OutlinedButton.styleFrom(
+    foregroundColor: blue,
+    side: const BorderSide(color: blue),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(8),
+    ),
+  ),
+  child: const Text('RESET LIST'),
+),
+
 
 const SizedBox(height: 20),
 
