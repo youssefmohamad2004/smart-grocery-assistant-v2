@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 void main() {
@@ -38,10 +39,51 @@ class _GroceryHomeState extends State<GroceryHome> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: navy,
-      body: Center(
-        child: Text(
-          'MY SHOPPING LIST',
-          style: TextStyle(color: light),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Container(
+              width: 440,
+              padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(
+                color: light,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 20,
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+
+                  // Header
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(22),
+                    decoration: BoxDecoration(
+                      color: blue,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Text(
+                      'MY SHOPPING LIST',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 25),
+
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );
