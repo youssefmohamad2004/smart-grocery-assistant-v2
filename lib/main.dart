@@ -197,6 +197,44 @@ SizedBox(
 const SizedBox(height: 20),
 
 
+// Shopping list
+if (items.isEmpty)
+  const Padding(
+    padding: EdgeInsets.all(25),
+    child: Text(
+      'Your shopping list is empty',
+      style: TextStyle(color: Colors.grey),
+    ),
+  ),
+
+ListView.builder(
+  shrinkWrap: true,
+  physics: const NeverScrollableScrollPhysics(),
+  itemCount: items.length,
+  itemBuilder: (context, index) {
+    var item = items[index];
+
+    return Card(
+      color: Colors.white,
+      elevation: 0,
+      child: ListTile(
+        title: Text(
+          item['name'],
+          style: TextStyle(
+            color: navy,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        subtitle: Text(
+          '${item['quantity']} x \$${item['price']}',
+        ),
+      ),
+    );
+  },
+),
+
+
+
                 ],
               ),
             ),
