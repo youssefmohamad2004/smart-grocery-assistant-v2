@@ -11,6 +11,7 @@ const blue = Color(0xFF286EBE);
 const cyan = Color(0xFF4BBED2);
 const light = Color(0xFFF5F8FC);
 
+// Main application
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -27,6 +28,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
+// Grocery home page
 class GroceryHome extends StatefulWidget {
   const GroceryHome({super.key});
 
@@ -35,55 +37,82 @@ class GroceryHome extends StatefulWidget {
 }
 
 class _GroceryHomeState extends State<GroceryHome> {
+
+  // Controllers
   final nameController = TextEditingController();
   final quantityController = TextEditingController();
   final priceController = TextEditingController();
 
-  @override
-void dispose() {
-  nameController.dispose();
-  quantityController.dispose();
-  priceController.dispose();
-  super.dispose();
-}
+  // Shopping list
+  List<Map<String, dynamic>> items = [];
 
+  // Add item
+  void addItem() {
+    String name = nameController.text.trim();
+    int? quantity = int.tryParse(quantityController.text);
+    double? price = double.tryParse(priceController.text);
 
-List<Map<String, dynamic>> items = [];
+    if (name.isEmpty ||
+        quantity == null ||
+        quantity <= 0 ||
+        price == null ||
+        !price.isFinite ||
+        price < 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please enter valid information'),
+        ),
+      );
+      return;
+    }
 
-// Add item
-void addItem() {
-  String name = nameController.text.trim();
-  int? quantity = int.tryParse(quantityController.text);
-  double? price = double.tryParse(priceController.text);
+    setState(() {
+      items.add({
+        'name': name,
+        'quantity': quantity,
+        'price': price,
+        'done': false,
+      });
+    });
 
-  if (name.isEmpty ||
-      quantity == null ||
-      quantity <= 0 ||
-      price == null ||
-      !price.isFinite ||
-      price < 0) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Please enter valid information'),
-      ),
-    );
-    return;
+    nameController.clear();
+    quantityController.clear();
+    priceController.clear();
   }
 
-  setState(() {
-    items.add({
-      'name': name,
-      'quantity': quantity,
-      'price': price,
-      'done': false,
+  // Delete item
+  void deleteItem(int index) {
+    setState(() {
+      items.removeAt(index);
     });
-  });
+  }
 
-  nameController.clear();
-  quantityController.clear();
-  priceController.clear();
-}
+  // Reset list
+  void resetList() {
+    setState(() {
+      items.clear();
+    });
+  }
 
+  // Calculate total
+  double get total {
+    double sum = 0;
+
+    for (var item in items) {
+      sum += item['quantity'] * item['price'];
+    }
+
+    return sum;
+  }
+
+  // Dispose controllers
+  @override
+  void dispose() {
+    nameController.dispose();
+    quantityController.dispose();
+    priceController.dispose();
+    super.dispose();
+  }
 
   // Input design
   Widget inputField(
@@ -117,6 +146,7 @@ void addItem() {
     );
   }
 
+  // Application interface
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -163,7 +193,10 @@ void addItem() {
                   const SizedBox(height: 25),
 
                   // Input fields
-                  inputField('Item name', nameController),
+                  inputField(
+                    'Item name',
+                    nameController,
+                  ),
 
                   inputField(
                     'Quantity',
@@ -177,152 +210,125 @@ void addItem() {
                     isNumber: true,
                   ),
 
+                  // Add button
+                  SizedBox(
+                    width: 250,
+                    height: 48,
+                    child: ElevatedButton(
+                      onPressed: addItem,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: cyan,
+                        foregroundColor: navy,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: const Text(
+                        'ADD ITEM',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
 
-// Add button
-SizedBox(
-  width: 250,
-  height: 48,
-  child: ElevatedButton(
-    onPressed: addItem,
-    style: ElevatedButton.styleFrom(
-      backgroundColor: cyan,
-      foregroundColor: navy,
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
-    ),
-    child: const Text(
-      'ADD ITEM',
-      style: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.bold,
-      ),
-    ),
-  ),
-),
+                  const SizedBox(height: 20),
 
-// Delete item
-void deleteItem(int index) {
-  setState(() {
-    items.removeAt(index);
-  });
-}
+                  // Empty shopping list
+                  if (items.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.all(25),
+                      child: Text(
+                        'Your shopping list is empty',
+                        style: TextStyle(color: Colors.grey),
+                      ),
+                    ),
 
-// Reset list
-void resetList() {
-  setState(() {
-    items.clear();
-  });
-}
+                  // Shopping list
+                  ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: items.length,
+                    itemBuilder: (context, index) {
+                      var item = items[index];
 
-// Calculate total
-double get total {
-  double sum = 0;
+                      return Card(
+                        color: Colors.white,
+                        elevation: 0,
+                        child: ListTile(
 
-  for (var item in items) {
-    sum += item['quantity'] * item['price'];
-  }
+                          // Purchased checkbox
+                          leading: Checkbox(
+                            activeColor: blue,
+                            value: item['done'],
+                            onChanged: (value) {
+                              setState(() {
+                                item['done'] = value!;
+                              });
+                            },
+                          ),
 
-  return sum;
-}
+                          // Item name
+                          title: Text(
+                            item['name'],
+                            style: TextStyle(
+                              color: navy,
+                              fontWeight: FontWeight.bold,
+                              decoration: item['done']
+                                  ? TextDecoration.lineThrough
+                                  : null,
+                            ),
+                          ),
 
-const SizedBox(height: 20),
+                          // Quantity and price
+                          subtitle: Text(
+                            '${item['quantity']} x \$${item['price']}',
+                          ),
 
+                          // Delete button
+                          trailing: IconButton(
+                            icon: const Icon(
+                              Icons.delete_outline,
+                              color: blue,
+                            ),
+                            onPressed: () => deleteItem(index),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
 
-// Shopping list
-if (items.isEmpty)
-  const Padding(
-    padding: EdgeInsets.all(25),
-    child: Text(
-      'Your shopping list is empty',
-      style: TextStyle(color: Colors.grey),
-    ),
-  ),
+                  const SizedBox(height: 15),
+                  const Divider(),
+                  const SizedBox(height: 15),
 
-ListView.builder(
-  shrinkWrap: true,
-  physics: const NeverScrollableScrollPhysics(),
-  itemCount: items.length,
-  itemBuilder: (context, index) {
-    var item = items[index];
+                  // Total price
+                  Text(
+                    'Estimated Total: \$${total.toStringAsFixed(2)}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: navy,
+                      fontSize: 21,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
 
-    return Card(
-      color: Colors.white,
-      elevation: 0,
-      
-child: ListTile(
-  leading: Checkbox(
-    activeColor: blue,
-    value: item['done'],
-    onChanged: (value) {
-      setState(() {
-        item['done'] = value!;
-      });
-    },
-  ),
-  title: Text(
-    item['name'],
-    style: TextStyle(
-      color: navy,
-      fontWeight: FontWeight.bold,
-      decoration: item['done']
-          ? TextDecoration.lineThrough
-          : null,
-    ),
-  ),
-  subtitle: Text(
-    '${item['quantity']} x \$${item['price']}',
-  ),
-  trailing: IconButton(
-  icon: const Icon(
-    Icons.delete_outline,
-    color: blue,
-  ),
-  onPressed: () => deleteItem(index),
-),
+                  // Reset button
+                  OutlinedButton(
+                    onPressed: resetList,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: blue,
+                      side: const BorderSide(color: blue),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: const Text('RESET LIST'),
+                  ),
 
-
-),
-
-    );
-  },
-),
-
-const SizedBox(height: 15),
-const Divider(),
-const SizedBox(height: 15),
-
-// Total price
-Text(
-  'Estimated Total: \$${total.toStringAsFixed(2)}',
-  textAlign: TextAlign.center,
-  style: const TextStyle(
-    color: navy,
-    fontSize: 21,
-    fontWeight: FontWeight.bold,
-  ),
-),
-
-
-// Reset button
-OutlinedButton(
-  onPressed: resetList,
-  style: OutlinedButton.styleFrom(
-    foregroundColor: blue,
-    side: const BorderSide(color: blue),
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(8),
-    ),
-  ),
-  child: const Text('RESET LIST'),
-),
-
-
-const SizedBox(height: 20),
-
-
-
+                  const SizedBox(height: 20),
                 ],
               ),
             ),
