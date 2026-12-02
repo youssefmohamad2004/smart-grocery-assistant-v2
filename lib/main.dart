@@ -131,6 +131,34 @@ class _GroceryHomeState extends State<GroceryHome> {
                     isNumber: true,
                   ),
 
+
+// Add button
+SizedBox(
+  width: 250,
+  height: 48,
+  child: ElevatedButton(
+    onPressed: () {},
+    style: ElevatedButton.styleFrom(
+      backgroundColor: cyan,
+      foregroundColor: navy,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
+    ),
+    child: const Text(
+      'ADD ITEM',
+      style: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.bold,
+      ),
+    ),
+  ),
+),
+
+const SizedBox(height: 20),
+
+
                 ],
               ),
             ),
