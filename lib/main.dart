@@ -217,18 +217,32 @@ ListView.builder(
     return Card(
       color: Colors.white,
       elevation: 0,
-      child: ListTile(
-        title: Text(
-          item['name'],
-          style: TextStyle(
-            color: navy,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        subtitle: Text(
-          '${item['quantity']} x \$${item['price']}',
-        ),
-      ),
+      
+child: ListTile(
+  leading: Checkbox(
+    activeColor: blue,
+    value: item['done'],
+    onChanged: (value) {
+      setState(() {
+        item['done'] = value!;
+      });
+    },
+  ),
+  title: Text(
+    item['name'],
+    style: TextStyle(
+      color: navy,
+      fontWeight: FontWeight.bold,
+      decoration: item['done']
+          ? TextDecoration.lineThrough
+          : null,
+    ),
+  ),
+  subtitle: Text(
+    '${item['quantity']} x \$${item['price']}',
+  ),
+),
+
     );
   },
 ),
