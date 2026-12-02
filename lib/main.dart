@@ -194,6 +194,13 @@ SizedBox(
   ),
 ),
 
+// Delete item
+void deleteItem(int index) {
+  setState(() {
+    items.removeAt(index);
+  });
+}
+
 const SizedBox(height: 20),
 
 
@@ -241,6 +248,15 @@ child: ListTile(
   subtitle: Text(
     '${item['quantity']} x \$${item['price']}',
   ),
+  trailing: IconButton(
+  icon: const Icon(
+    Icons.delete_outline,
+    color: blue,
+  ),
+  onPressed: () => deleteItem(index),
+),
+
+
 ),
 
     );
