@@ -39,6 +39,44 @@ class _GroceryHomeState extends State<GroceryHome> {
   final quantityController = TextEditingController();
   final priceController = TextEditingController();
 
+
+List<Map<String, dynamic>> items = [];
+
+// Add item
+void addItem() {
+  String name = nameController.text.trim();
+  int? quantity = int.tryParse(quantityController.text);
+  double? price = double.tryParse(priceController.text);
+
+  if (name.isEmpty ||
+      quantity == null ||
+      quantity <= 0 ||
+      price == null ||
+      !price.isFinite ||
+      price < 0) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Please enter valid information'),
+      ),
+    );
+    return;
+  }
+
+  setState(() {
+    items.add({
+      'name': name,
+      'quantity': quantity,
+      'price': price,
+      'done': false,
+    });
+  });
+
+  nameController.clear();
+  quantityController.clear();
+  priceController.clear();
+}
+
+
   // Input design
   Widget inputField(
     String label,
@@ -137,7 +175,7 @@ SizedBox(
   width: 250,
   height: 48,
   child: ElevatedButton(
-    onPressed: () {},
+    onPressed: addItem,
     style: ElevatedButton.styleFrom(
       backgroundColor: cyan,
       foregroundColor: navy,
