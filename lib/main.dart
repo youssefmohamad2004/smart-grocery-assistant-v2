@@ -201,6 +201,17 @@ void deleteItem(int index) {
   });
 }
 
+// Calculate total
+double get total {
+  double sum = 0;
+
+  for (var item in items) {
+    sum += item['quantity'] * item['price'];
+  }
+
+  return sum;
+}
+
 const SizedBox(height: 20),
 
 
@@ -262,6 +273,23 @@ child: ListTile(
     );
   },
 ),
+
+const SizedBox(height: 15),
+const Divider(),
+const SizedBox(height: 15),
+
+// Total price
+Text(
+  'Estimated Total: \$${total.toStringAsFixed(2)}',
+  textAlign: TextAlign.center,
+  style: const TextStyle(
+    color: navy,
+    fontSize: 21,
+    fontWeight: FontWeight.bold,
+  ),
+),
+
+const SizedBox(height: 20),
 
 
 
