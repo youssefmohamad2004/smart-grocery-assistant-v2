@@ -39,6 +39,14 @@ class _GroceryHomeState extends State<GroceryHome> {
   final quantityController = TextEditingController();
   final priceController = TextEditingController();
 
+  @override
+void dispose() {
+  nameController.dispose();
+  quantityController.dispose();
+  priceController.dispose();
+  super.dispose();
+}
+
 
 List<Map<String, dynamic>> items = [];
 
